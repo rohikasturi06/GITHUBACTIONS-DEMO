@@ -23,8 +23,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  jira_key_check:
+    name: "JIRA Key Check"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require JIRA ticket key(s) in PR
+        env:
+          PROJECT_KEY: ${{ vars.JIRA_PROJECT_KEY || 'GDP' }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          set -euo pipefail
+          # Scan the PR title and source branch name for one or more <PROJECT>-<number> keys.
+          SOURCES="${HEAD_BRANCH} ${PR_TITLE}"
+          KEYS=$(echo "$SOURCES" | grep -oiE "${PROJECT_KEY}-[0-9]+" | tr '[:lower:]' '[:upper:]' | sort -u | paste -sd ' ' -)
+          if [ -z "$KEYS" ]; then
+            echo "::error::No ${PROJECT_KEY}-#### ticket key found in PR title or branch name."
+            echo "Add at least one key. Multiple are allowed, e.g.:"
+            echo "  • branch : feature/${PROJECT_KEY}-123 or feature/${PROJECT_KEY}-123-${PROJECT_KEY}-124"
+            echo "  • title  : '${PROJECT_KEY}-123, ${PROJECT_KEY}-124: short description'"
+            exit 1
+          fi
+          COUNT=$(echo "$KEYS" | wc -w | tr -d ' ')
+          echo "✅ Found ${COUNT} JIRA ticket key(s): ${KEYS}"
+          echo "$KEYS" | tr ' ' '\n' | sed 's/^/   • /'
+
   qa_validation:
     name: "QA Environment Quality Gates"
+    needs: jira_key_check
     runs-on: ubuntu-latest
     steps:
       - name: Initialize Repository Context
