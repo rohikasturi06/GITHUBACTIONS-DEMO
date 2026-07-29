@@ -51,7 +51,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Optimize Salesforce CLI Performance
         uses: actions/cache@v4
@@ -496,6 +496,58 @@ jobs:
           path: reports/
           retention-days: 30
 
+      - name: Post JIRA deployment comment
+        if: success() && env.HAS_DEPLOYMENT_PACKAGE == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          JIRA_PROJECT_KEY: ${{ vars.JIRA_PROJECT_KEY || 'GDP' }}
+          COMMENT_TYPE: deploy
+          JOB_STATUS: ${{ job.status }}
+          TARGET_BRANCH: ${{ env.ORG_NAME }}
+          ACTOR: ${{ github.actor }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          DEPLOY_SHA: ${{ github.sha }}
+          FROM_REF: ${{ env.FROM_REF }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          GITHUB_TOKEN="${GITHUB_TOKEN:-}"
+
+          if [ -z "${JIRA_BASE_URL:-}" ] || [ -z "${JIRA_API_TOKEN:-}" ]; then
+            echo "JIRA credentials not configured — skipping JIRA comment"
+            exit 0
+          fi
+
+          # Commit subject for the deployed HEAD
+          COMMIT_MSG=$(git log -1 --pretty=%s "$DEPLOY_SHA" 2>/dev/null | head -1 || echo "")
+
+          # Commit subjects across the deployed range feed ticket auto-detection
+          if [ -n "${FROM_REF:-}" ] && git cat-file -e "${FROM_REF}^{commit}" 2>/dev/null; then
+            RANGE_MSGS=$(git log --pretty=%s "${FROM_REF}..${DEPLOY_SHA}" 2>/dev/null || echo "")
+            CHANGED_FILES=$(git diff --name-status "$FROM_REF" "$DEPLOY_SHA" -- force-app/ 2>/dev/null || echo "")
+          else
+            RANGE_MSGS="$COMMIT_MSG"
+            CHANGED_FILES=$(git show --name-status --pretty=format: "$DEPLOY_SHA" -- force-app/ 2>/dev/null || echo "")
+          fi
+
+          # Try to enrich with the merged PR (head branch / title feed detection too)
+          HEAD_BRANCH=""; PR_TITLE=""; PR_URL=""
+          if [ -n "$GITHUB_TOKEN" ]; then
+            PR_JSON=$(curl -sSL -H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${REPO}/commits/${DEPLOY_SHA}/pulls" 2>/dev/null || echo "[]")
+            HEAD_BRANCH=$(echo "$PR_JSON" | jq -r '.[0].head.ref // ""' 2>/dev/null || echo "")
+            PR_TITLE=$(echo "$PR_JSON" | jq -r '.[0].title // ""' 2>/dev/null || echo "")
+            PR_URL=$(echo "$PR_JSON" | jq -r '.[0].html_url // ""' 2>/dev/null || echo "")
+          fi
+
+          export COMMIT_MSG CHANGED_FILES HEAD_BRANCH PR_TITLE PR_URL
+          export JIRA_SOURCES="${HEAD_BRANCH} ${PR_TITLE} ${RANGE_MSGS}"
+
+          python3 scripts/jira_comment.py
+
       - name: Generate Dynamic Deployment Email Content
         if: always()
         id: generate-deployment-email
@@ -532,6 +584,7 @@ jobs:
 
       - name: Send Deployment Summary Email
         if: always()
+        continue-on-error: true
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
