@@ -578,33 +578,6 @@ jobs:
           echo "$EMAIL_CONTENT" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
 
-      - name: Post JIRA PR validation comment
-        if: always()
-        env:
-          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
-          JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
-          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
-          JIRA_PROJECT_KEY: ${{ vars.JIRA_PROJECT_KEY || 'GDP' }}
-          COMMENT_TYPE: pr
-          JOB_STATUS: ${{ job.status }}
-          TARGET_BRANCH: ${{ github.event.pull_request.base.ref }}
-          ACTOR: ${{ github.event.pull_request.user.login }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-        run: |
-          set -euo pipefail
-          if [ -z "${JIRA_BASE_URL:-}" ] || [ -z "${JIRA_API_TOKEN:-}" ]; then
-            echo "JIRA credentials not configured — skipping JIRA comment"
-            exit 0
-          fi
-          BASE="${{ github.event.pull_request.base.ref }}"
-          CHANGED_FILES=$(git diff --name-status "origin/${BASE}...HEAD" -- force-app/ 2>/dev/null || echo "")
-          export CHANGED_FILES
-          export JIRA_SOURCES="${HEAD_BRANCH} ${PR_TITLE}"
-          python3 scripts/jira_comment.py
-
       - name: Send PR Validation Summary Email
         if: always()
         uses: dawidd6/action-send-mail@v3

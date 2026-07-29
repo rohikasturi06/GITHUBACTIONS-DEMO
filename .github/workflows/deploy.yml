@@ -497,7 +497,7 @@ jobs:
           retention-days: 30
 
       - name: Post JIRA deployment comment
-        if: always() && env.HAS_DEPLOYMENT_PACKAGE == 'true'
+        if: success() && env.HAS_DEPLOYMENT_PACKAGE == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
