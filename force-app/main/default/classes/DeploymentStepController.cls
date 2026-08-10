@@ -18,6 +18,16 @@ public with sharing class DeploymentStepController {
     }
 
     @AuraEnabled
+    public static void updateStepStatus(String stepId, String status) {
+        Deployment_Step__c step = new Deployment_Step__c(
+            Id = stepId,
+            Pre_Deployment_Status__c = status,
+            Post_Deployment_Status__c = status
+        );
+        update step;
+    }
+
+    @AuraEnabled
     public static void updatePreStatus(String stepId, String status) {
         Deployment_Step__c step = new Deployment_Step__c(
             Id = stepId,

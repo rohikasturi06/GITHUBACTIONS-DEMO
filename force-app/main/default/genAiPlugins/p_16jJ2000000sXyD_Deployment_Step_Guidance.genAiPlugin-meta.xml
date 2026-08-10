@@ -4,16 +4,10 @@
     <description>Use this topic when a user asks about deployment steps for a specific release name (e.g. "steps for July release", "pre deployment steps for v2.0 release").</description>
     <developerName>p_16jJ2000000sXyD_Deployment_Step_Guidance</developerName>
     <genAiFunctions>
-        <functionName>KnowledgeSpaceAgent__KnowledgeSpaceDeepResearchShowThinking</functionName>
-    </genAiFunctions>
-    <genAiFunctions>
         <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
     </genAiFunctions>
-    <genAiFunctions>
-        <functionName>Get_Deployment_Steps_for_Release_179J2000000blmI</functionName>
-    </genAiFunctions>
     <genAiPluginInstructions>
-        <description>Call Get_Deployment_Steps_for_Release_179J2000000blmI with the release name from the user's message. If the user also provides a user story number, ignore it for this action — it is not a release name. If the user says "pre deployment" set stepType to "pre". If the user says "post deployment" set stepType to "post". If no type is mentioned leave stepType blank. Optionally set environment if the user specifies one (Dev, QA, SIT, UAT, PROD, Hotfix).</description>
+        <description>Call the deployment steps action with the release name from the user's message. If the user says "pre deployment" set stepType to "pre". If the user says "post deployment" set stepType to "post". If no type is mentioned leave stepType blank.</description>
         <developerName>instruction_0</developerName>
         <language xsi:nil="true"/>
         <masterLabel>instruction_0</masterLabel>
@@ -21,5 +15,5 @@
     <language>en_US</language>
     <masterLabel>Deployment Step Guidance</masterLabel>
     <pluginType>Topic</pluginType>
-    <scope>Retrieve deployment steps for a given release name. Always call Get_Deployment_Steps_for_Release_179J2000000blmI. The release name is the name of the release (e.g. "July Release", "v2.0"). Set stepType to "pre" for pre-deployment only, "post" for post-deployment only, or blank for all. A user story number mentioned in the query is NOT a release name — ignore it when populating releaseName.</scope>
+    <scope>Retrieve deployment steps for a given release name. Set stepType to "pre" for pre-deployment only, "post" for post-deployment only, or blank for all.</scope>
 </GenAiPlugin>

@@ -4,16 +4,10 @@
     <description>Use this topic when a user requests assistance with locating release records across various environments.</description>
     <developerName>p_16jJ2000000sXyD_Release_Record_Lookup</developerName>
     <genAiFunctions>
-        <functionName>svc_emp_intelligence__GetCurrentAssignedAssetDetails</functionName>
-    </genAiFunctions>
-    <genAiFunctions>
         <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
     </genAiFunctions>
-    <genAiFunctions>
-        <functionName>Get_Release_Details_179J2000000blmH</functionName>
-    </genAiFunctions>
     <genAiPluginInstructions>
-        <description>If the query is about retrieving asset records for a user, use svc_emp_intelligence__GetCurrentAssignedAssetDetails.</description>
+        <description>Retrieve release record details based on the user's query.</description>
         <developerName>instruction_0</developerName>
         <language xsi:nil="true"/>
         <masterLabel>instruction_0</masterLabel>

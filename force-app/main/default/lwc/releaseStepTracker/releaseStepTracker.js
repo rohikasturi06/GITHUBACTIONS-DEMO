@@ -1,8 +1,8 @@
 import { LightningElement, api, wire, track } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { refreshApex } from '@salesforce/apex';
-import getStepsForRelease from '@salesforce/apex/ReleaseStepController.getStepsForRelease';
-import updateStepStatus from '@salesforce/apex/ReleaseStepController.updateStepStatus';
+import getStepsForRelease from '@salesforce/apex/DeploymentStepController.getStepsForRelease';
+import updateStepStatus from '@salesforce/apex/DeploymentStepController.updateStepStatus';
 
 const STATUS_OPTIONS = [
     { label: 'Pending', value: 'Pending' },

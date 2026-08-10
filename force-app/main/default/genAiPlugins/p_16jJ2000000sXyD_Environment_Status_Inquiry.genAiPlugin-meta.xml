@@ -4,16 +4,10 @@
     <description>Use this topic when a user asks about deployment statuses in specific environments.</description>
     <developerName>p_16jJ2000000sXyD_Environment_Status_Inquiry</developerName>
     <genAiFunctions>
-        <functionName>DataCloudAgent__CdpRtdgStatus</functionName>
-    </genAiFunctions>
-    <genAiFunctions>
         <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
     </genAiFunctions>
-    <genAiFunctions>
-        <functionName>Get_Environment_Deployment_Status_179J2000000blmJ</functionName>
-    </genAiFunctions>
     <genAiPluginInstructions>
-        <description>If the user requests information about RTDG status, use DataCloudAgent__CdpRtdgStatus.</description>
+        <description>Retrieve deployment status information for the specified environment.</description>
         <developerName>instruction_0</developerName>
         <language xsi:nil="true"/>
         <masterLabel>instruction_0</masterLabel>
