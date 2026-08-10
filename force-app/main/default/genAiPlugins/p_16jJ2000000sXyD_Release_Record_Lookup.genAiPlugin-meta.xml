@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Use this topic when a user requests assistance with locating release records across various environments.</description>
+    <developerName>p_16jJ2000000sXyD_Release_Record_Lookup</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>Retrieve release record details based on the user's query.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <masterLabel>Release Record Lookup</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only assist users in locating release records across environments. This includes retrieving specific release details and ensuring accurate information is provided.</scope>
+</GenAiPlugin>

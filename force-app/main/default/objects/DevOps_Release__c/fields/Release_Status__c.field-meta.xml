@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Release_Status__c</fullName>
+  <label>Release Status</label>
+  <type>Picklist</type>
+  <valueSet>
+    <restricted>true</restricted>
+    <valueSetDefinition>
+      <sorted>false</sorted>
+      <value><fullName>Planning</fullName><label>Planning</label><default>true</default></value>
+      <value><fullName>In Progress</fullName><label>In Progress</label><default>false</default></value>
+      <value><fullName>Deployed</fullName><label>Deployed</label><default>false</default></value>
+      <value><fullName>Complete</fullName><label>Complete</label><default>false</default></value>
+    </valueSetDefinition>
+  </valueSet>
+</CustomField>

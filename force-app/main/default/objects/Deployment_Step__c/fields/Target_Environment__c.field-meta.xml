@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Target_Environment__c</fullName>
+  <label>Target Environment</label>
+  <type>Picklist</type>
+  <valueSet>
+    <restricted>true</restricted>
+    <valueSetDefinition>
+      <sorted>false</sorted>
+      <value><fullName>Dev</fullName><label>Dev</label><default>false</default></value>
+      <value><fullName>QA</fullName><label>QA</label><default>false</default></value>
+      <value><fullName>CI</fullName><label>CI</label><default>false</default></value>
+      <value><fullName>SIT</fullName><label>SIT</label><default>false</default></value>
+      <value><fullName>UAT</fullName><label>UAT</label><default>false</default></value>
+      <value><fullName>PROD</fullName><label>PROD</label><default>false</default></value>
+      <value><fullName>Hotfix</fullName><label>Hotfix</label><default>false</default></value>
+    </valueSetDefinition>
+  </valueSet>
+</CustomField>

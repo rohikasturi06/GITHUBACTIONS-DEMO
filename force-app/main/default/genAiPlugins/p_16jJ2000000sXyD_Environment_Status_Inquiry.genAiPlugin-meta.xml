@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Use this topic when a user asks about deployment statuses in specific environments.</description>
+    <developerName>p_16jJ2000000sXyD_Environment_Status_Inquiry</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>Retrieve deployment status information for the specified environment.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <masterLabel>Environment Status Inquiry</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only answer queries regarding deployment statuses in specified environments. This includes providing accurate status updates and addressing environment-specific questions.</scope>
+</GenAiPlugin>
