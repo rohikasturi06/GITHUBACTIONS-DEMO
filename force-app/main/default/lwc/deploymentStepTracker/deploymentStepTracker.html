@@ -1,0 +1,285 @@
+<template>
+  <div class="tracker-root">
+
+    <!-- Header -->
+    <div class="tracker-header">
+      <div class="header-left">
+        <lightning-icon icon-name="utility:steps" size="small" class="header-icon"></lightning-icon>
+        <div>
+          <div class="header-title">Deployment Step Tracker</div>
+          <div class="header-sub">Track pre and post deployment steps for this release</div>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill">
+          <span class="stat-num">{preSteps.length}</span>
+          <span class="stat-lbl">Pre Steps</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">{postSteps.length}</span>
+          <span class="stat-lbl">Post Steps</span>
+        </div>
+        <div class="stat-pill stat-done">
+          <span class="stat-num">{completedPreCount}</span>
+          <span class="stat-lbl">Pre Done</span>
+        </div>
+        <div class="stat-pill stat-done">
+          <span class="stat-num">{completedPostCount}</span>
+          <span class="stat-lbl">Post Done</span>
+        </div>
+        <template if:true={failedPreCount}>
+          <div class="stat-pill stat-fail">
+            <span class="stat-num">{failedPreCount}</span>
+            <span class="stat-lbl">Pre Failed</span>
+          </div>
+        </template>
+        <template if:true={failedPostCount}>
+          <div class="stat-pill stat-fail">
+            <span class="stat-num">{failedPostCount}</span>
+            <span class="stat-lbl">Post Failed</span>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Progress Bars -->
+    <div class="progress-row">
+      <div class="progress-block">
+        <div class="progress-label">
+          <span>Pre-Deployment Progress</span>
+          <span class="progress-pct">{preProgressPct}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill progress-pre" style={preProgressStyle}></div>
+        </div>
+      </div>
+      <div class="progress-block">
+        <div class="progress-label">
+          <span>Post-Deployment Progress</span>
+          <span class="progress-pct">{postProgressPct}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill progress-post" style={postProgressStyle}></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar">
+      <lightning-combobox
+        label="Filter by Environment"
+        value={envFilter}
+        options={envOptions}
+        onchange={handleEnvFilter}
+        class="env-filter">
+      </lightning-combobox>
+    </div>
+
+    <!-- Error -->
+    <template if:true={error}>
+      <div class="error-banner">{error}</div>
+    </template>
+
+    <!-- No Steps -->
+    <template if:false={hasSteps}>
+      <div class="empty-state">
+        <lightning-icon icon-name="utility:info" size="medium"></lightning-icon>
+        <p>No deployment steps found for this release. Create Deployment Step records linked to this release.</p>
+      </div>
+    </template>
+
+    <!-- Steps Grid -->
+    <template if:true={hasSteps}>
+      <div class="steps-grid">
+
+        <!-- PRE-DEPLOYMENT -->
+        <div class="steps-section">
+          <div class="section-header section-pre">
+            <lightning-icon icon-name="utility:upload" size="x-small" class="section-icon"></lightning-icon>
+            <span>PRE-DEPLOYMENT STEPS</span>
+            <span class="section-count">{preSteps.length}</span>
+            <span class="section-done">{completedPreCount} done</span>
+          </div>
+
+          <template if:true={hasPreSteps}>
+            <template for:each={preSteps} for:item="step">
+              <div key={step.Id} class="step-card" data-card={step.Id}>
+
+                <!-- Step Card Header -->
+                <div class="card-header">
+                  <div class="step-meta">
+                    <span class="step-order">{step.Step_Order__c}</span>
+                    <div class="step-info">
+                      <div class="step-name">{step.Name}</div>
+                      <div class="step-tags">
+                        <template if:true={step.User_Story_Number__c}>
+                          <span class="tag tag-story">{step.User_Story_Number__c}</span>
+                        </template>
+                        <template if:true={step.Target_Environment__c}>
+                          <span class="tag tag-env">{step.Target_Environment__c}</span>
+                        </template>
+                        <template if:true={step.hasDependency}>
+                          <span class="tag tag-dep">Depends on: {step.Dependent_Step__r.Name}</span>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-actions">
+                    <span class={step.preStatusClass}>{step.Pre_Deployment_Status__c}</span>
+                    <button class="expand-btn" data-id={step.Id} onclick={handleToggleExpand}>
+                      <lightning-icon icon-name={step.expandIconName} size="x-small"></lightning-icon>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Step Description -->
+                <div class="step-description">{step.Pre_Deployment_Step__c}</div>
+
+                <!-- Expanded Content -->
+                <template if:true={step.isExpanded}>
+                  <div class="step-expanded">
+
+                    <!-- Status Update -->
+                    <div class="field-row">
+                      <lightning-combobox
+                        label="Update Pre-Deployment Status"
+                        value={step.Pre_Deployment_Status__c}
+                        options={statusOptions}
+                        data-id={step.Id}
+                        onchange={handlePreStatusChange}>
+                      </lightning-combobox>
+                    </div>
+
+                    <!-- Pre Notes -->
+                    <div class="field-row">
+                      <label class="field-label">Pre-Deployment Execution Notes</label>
+                      <textarea class="notes-area" data-prenotes placeholder="Add execution notes..." >{step.Pre_Deployment_Notes__c}</textarea>
+                    </div>
+
+                    <!-- Pre Screenshots -->
+                    <template if:true={step.hasPreScreenshots}>
+                      <div class="screenshots-section">
+                        <div class="screenshots-label">Pre-Deployment Screenshots</div>
+                        <lightning-formatted-rich-text value={step.Pre_Deployment_Screenshots__c}></lightning-formatted-rich-text>
+                      </div>
+                    </template>
+
+                    <!-- Save Notes -->
+                    <div class="save-row">
+                      <lightning-button
+                        label="Save Notes"
+                        variant="brand"
+                        data-id={step.Id}
+                        onclick={handleSaveNotes}>
+                      </lightning-button>
+                    </div>
+
+                  </div>
+                </template>
+
+              </div>
+            </template>
+          </template>
+          <template if:false={hasPreSteps}>
+            <div class="section-empty">No pre-deployment steps for the selected filter.</div>
+          </template>
+        </div>
+
+        <!-- POST-DEPLOYMENT -->
+        <div class="steps-section">
+          <div class="section-header section-post">
+            <lightning-icon icon-name="utility:download" size="x-small" class="section-icon"></lightning-icon>
+            <span>POST-DEPLOYMENT STEPS</span>
+            <span class="section-count">{postSteps.length}</span>
+            <span class="section-done">{completedPostCount} done</span>
+          </div>
+
+          <template if:true={hasPostSteps}>
+            <template for:each={postSteps} for:item="step">
+              <div key={step.Id} class="step-card" data-card={step.Id}>
+
+                <!-- Step Card Header -->
+                <div class="card-header">
+                  <div class="step-meta">
+                    <span class="step-order">{step.Step_Order__c}</span>
+                    <div class="step-info">
+                      <div class="step-name">{step.Name}</div>
+                      <div class="step-tags">
+                        <template if:true={step.User_Story_Number__c}>
+                          <span class="tag tag-story">{step.User_Story_Number__c}</span>
+                        </template>
+                        <template if:true={step.Target_Environment__c}>
+                          <span class="tag tag-env">{step.Target_Environment__c}</span>
+                        </template>
+                        <template if:true={step.hasDependency}>
+                          <span class="tag tag-dep">Depends on: {step.Dependent_Step__r.Name}</span>
+                        </template>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-actions">
+                    <span class={step.postStatusClass}>{step.Post_Deployment_Status__c}</span>
+                    <button class="expand-btn" data-id={step.Id} onclick={handleToggleExpand}>
+                      <lightning-icon icon-name={step.expandIconName} size="x-small"></lightning-icon>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Step Description -->
+                <div class="step-description">{step.Post_Deployment_Step__c}</div>
+
+                <!-- Expanded Content -->
+                <template if:true={step.isExpanded}>
+                  <div class="step-expanded">
+
+                    <!-- Status Update -->
+                    <div class="field-row">
+                      <lightning-combobox
+                        label="Update Post-Deployment Status"
+                        value={step.Post_Deployment_Status__c}
+                        options={statusOptions}
+                        data-id={step.Id}
+                        onchange={handlePostStatusChange}>
+                      </lightning-combobox>
+                    </div>
+
+                    <!-- Post Notes -->
+                    <div class="field-row">
+                      <label class="field-label">Post-Deployment Execution Notes</label>
+                      <textarea class="notes-area" data-postnotes placeholder="Add execution notes...">{step.Post_Deployment_Notes__c}</textarea>
+                    </div>
+
+                    <!-- Post Screenshots -->
+                    <template if:true={step.hasPostScreenshots}>
+                      <div class="screenshots-section">
+                        <div class="screenshots-label">Post-Deployment Screenshots</div>
+                        <lightning-formatted-rich-text value={step.Post_Deployment_Screenshots__c}></lightning-formatted-rich-text>
+                      </div>
+                    </template>
+
+                    <!-- Save Notes -->
+                    <div class="save-row">
+                      <lightning-button
+                        label="Save Notes"
+                        variant="brand"
+                        data-id={step.Id}
+                        onclick={handleSaveNotes}>
+                      </lightning-button>
+                    </div>
+
+                  </div>
+                </template>
+
+              </div>
+            </template>
+          </template>
+          <template if:false={hasPostSteps}>
+            <div class="section-empty">No post-deployment steps for the selected filter.</div>
+          </template>
+        </div>
+
+      </div>
+    </template>
+
+  </div>
+</template>

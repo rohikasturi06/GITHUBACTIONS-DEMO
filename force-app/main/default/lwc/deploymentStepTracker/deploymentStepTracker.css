@@ -1,0 +1,86 @@
+:host { display:block; width:100%; }
+.tracker-root { font-family:'Salesforce Sans',Arial,sans-serif; padding:16px; background:#f3f3f3; min-height:200px; box-sizing:border-box; }
+
+/* Header */
+.tracker-header { background:linear-gradient(135deg,#032d60 0%,#0176d3 100%); color:#fff; padding:16px 20px; border-radius:10px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; box-shadow:0 4px 12px rgba(3,45,96,.25); }
+.header-left { display:flex; align-items:center; gap:12px; }
+.header-icon { --lwc-colorTextIconDefault:#4bc8eb; }
+.header-title { font-size:1.15rem; font-weight:700; color:#fff; }
+.header-sub { font-size:.73rem; color:#9fd6f8; margin-top:2px; }
+.header-stats { display:flex; gap:8px; flex-wrap:wrap; }
+.stat-pill { background:rgba(255,255,255,.15); border-radius:20px; padding:6px 14px; text-align:center; min-width:56px; }
+.stat-pill.stat-done { background:rgba(46,204,113,.25); }
+.stat-pill.stat-fail { background:rgba(231,76,60,.3); }
+.stat-num { display:block; font-size:1.2rem; font-weight:700; color:#fff; line-height:1; }
+.stat-lbl { font-size:.65rem; color:#c8e8ff; text-transform:uppercase; letter-spacing:.04em; }
+
+/* Progress */
+.progress-row { display:flex; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+.progress-block { flex:1 1 240px; background:#fff; border-radius:8px; padding:12px 16px; box-shadow:0 2px 6px rgba(0,0,0,.07); }
+.progress-label { display:flex; justify-content:space-between; font-size:.78rem; color:#3e3e3c; font-weight:600; margin-bottom:6px; }
+.progress-pct { color:#032d60; font-weight:700; }
+.progress-track { height:10px; background:#f0f0f0; border-radius:5px; overflow:hidden; }
+.progress-fill { height:100%; border-radius:5px; transition:width .5s ease; }
+.progress-pre  { background:linear-gradient(90deg,#0176d3,#4bc8eb); }
+.progress-post { background:linear-gradient(90deg,#f39c12,#f7c16a); }
+
+/* Filter */
+.filter-bar { background:#fff; border-radius:8px; padding:12px 16px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,.07); display:flex; align-items:center; }
+.env-filter { width:220px; }
+
+/* Error / Empty */
+.error-banner { background:#fde8e8; border:1px solid #e74c3c; color:#c0392b; padding:10px 14px; border-radius:6px; margin-bottom:12px; }
+.empty-state { background:#fff; border-radius:10px; padding:40px; text-align:center; color:#706e6b; box-shadow:0 2px 6px rgba(0,0,0,.07); }
+.empty-state p { margin-top:12px; font-size:.9rem; }
+
+/* Steps Grid */
+.steps-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+@media (max-width:900px) { .steps-grid { grid-template-columns:1fr; } }
+
+/* Section */
+.steps-section { display:flex; flex-direction:column; gap:10px; }
+.section-header { display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:8px; font-size:.8rem; font-weight:700; letter-spacing:.06em; color:#fff; margin-bottom:4px; }
+.section-pre  { background:linear-gradient(135deg,#0176d3,#1e90d6); }
+.section-post { background:linear-gradient(135deg,#e67e22,#f39c12); }
+.section-icon { --lwc-colorTextIconDefault:#fff; }
+.section-count { background:rgba(255,255,255,.3); border-radius:12px; padding:2px 8px; font-size:.75rem; margin-left:auto; }
+.section-done  { font-size:.72rem; color:rgba(255,255,255,.8); }
+.section-empty { color:#706e6b; font-style:italic; padding:16px; text-align:center; background:#fff; border-radius:8px; }
+
+/* Step Card */
+.step-card { background:#fff; border-radius:10px; box-shadow:0 2px 6px rgba(0,0,0,.08); border-left:4px solid #dddbda; transition:box-shadow .15s,transform .15s; overflow:hidden; }
+.step-card:hover { box-shadow:0 4px 14px rgba(0,0,0,.12); transform:translateY(-1px); }
+
+.card-header { display:flex; align-items:flex-start; justify-content:space-between; padding:12px 14px; gap:10px; }
+.step-meta { display:flex; align-items:flex-start; gap:10px; flex:1; }
+.step-order { width:28px; height:28px; border-radius:50%; background:#032d60; color:#fff; display:flex; align-items:center; justify-content:center; font-size:.78rem; font-weight:700; flex-shrink:0; margin-top:2px; }
+.step-info { flex:1; }
+.step-name { font-size:.9rem; font-weight:700; color:#032d60; margin-bottom:5px; }
+.step-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.tag { padding:2px 8px; border-radius:10px; font-size:.68rem; font-weight:600; }
+.tag-story { background:#e8f0fe; color:#1a73e8; }
+.tag-env   { background:#fef3e2; color:#b05e00; }
+.tag-dep   { background:#f3e8ff; color:#7b2fbe; font-weight:400; }
+.card-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.expand-btn { background:none; border:1px solid #dddbda; border-radius:6px; padding:4px 7px; cursor:pointer; display:flex; align-items:center; color:#706e6b; transition:background .15s; }
+.expand-btn:hover { background:#f3f3f3; }
+
+.step-description { padding:0 14px 12px 52px; font-size:.82rem; color:#3e3e3c; line-height:1.5; white-space:pre-wrap; }
+
+/* Expanded */
+.step-expanded { border-top:1px solid #f0f0f0; padding:14px; background:#fafafa; display:flex; flex-direction:column; gap:12px; }
+.field-row { display:flex; flex-direction:column; gap:4px; }
+.field-label { font-size:.75rem; font-weight:600; color:#3e3e3c; margin-bottom:3px; }
+.notes-area { width:100%; min-height:70px; border:1px solid #dddbda; border-radius:6px; padding:8px 10px; font-size:.82rem; font-family:'Salesforce Sans',Arial,sans-serif; resize:vertical; box-sizing:border-box; color:#3e3e3c; }
+.notes-area:focus { outline:none; border-color:#0176d3; box-shadow:0 0 0 2px rgba(1,118,211,.2); }
+.screenshots-section { background:#f8f9fa; border-radius:6px; padding:10px 12px; border:1px solid #e8e8e8; }
+.screenshots-label { font-size:.75rem; font-weight:600; color:#706e6b; margin-bottom:8px; text-transform:uppercase; letter-spacing:.04em; }
+.save-row { display:flex; justify-content:flex-end; }
+
+/* Status Badges */
+.status-badge { padding:3px 10px; border-radius:12px; font-size:.7rem; font-weight:700; white-space:nowrap; }
+.status-pending     { background:#e8f4fd; color:#0176d3; }
+.status-inprogress  { background:#fff3cd; color:#856404; }
+.status-completed   { background:#d4edda; color:#155724; }
+.status-skipped     { background:#e2e3e5; color:#383d41; }
+.status-failed      { background:#f8d7da; color:#721c24; }

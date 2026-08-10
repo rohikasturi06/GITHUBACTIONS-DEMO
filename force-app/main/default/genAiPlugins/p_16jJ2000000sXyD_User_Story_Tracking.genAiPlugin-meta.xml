@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>Use this topic when a user asks about deployment steps for a specific user story number (e.g. "show steps for user story 123", "pre deployment steps for story 456").</description>
+    <developerName>p_16jJ2000000sXyD_User_Story_Tracking</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__GetActivityDetails</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>Get_Steps_by_User_Story_Number_179J2000000blmK</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>Call Get_Steps_by_User_Story_Number_179J2000000blmK with the user story number extracted from the user's message. If the user says "pre deployment" set stepType to "pre". If the user says "post deployment" set stepType to "post". If no type is mentioned leave stepType blank. Never pass the user story number as a release name. Never use any other action for this topic.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <masterLabel>User Story Tracking</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Retrieve deployment steps for a given user story number. Always call Get_Steps_by_User_Story_Number_179J2000000blmK. Extract the user story number from the request (e.g. "123" from "user story 123"). Set stepType to "pre" when user asks for pre-deployment steps only, "post" for post-deployment steps only, or leave blank to return all steps. Do not pass a user story number as a release name to any other action.</scope>
+</GenAiPlugin>
