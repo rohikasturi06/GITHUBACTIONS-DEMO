@@ -1,0 +1,47 @@
+<template>
+    <lightning-card title="DevOps Release Agent" icon-name="utility:einstein">
+        <div class="chat-container">
+            <!-- Messages -->
+            <div class="chat-messages" lwc:ref="messageBox">
+                <template for:each={messages} for:item="msg">
+                    <div key={msg.id} class={msg.cssClass}>
+                        <div class="bubble">{msg.text}</div>
+                    </div>
+                </template>
+                <template if:true={isLoading}>
+                    <div class="msg-row agent-row">
+                        <div class="bubble loading">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- Quick prompts -->
+            <div class="quick-prompts">
+                <span class="chip" onclick={handleChip} data-q="Show all releases">All releases</span>
+                <span class="chip" onclick={handleChip} data-q="Show pre deployment steps for user story 123">Pre steps US 123</span>
+                <span class="chip" onclick={handleChip} data-q="Show post deployment steps for user story 123">Post steps US 123</span>
+                <span class="chip" onclick={handleChip} data-q="What is the QA environment status?">QA status</span>
+            </div>
+
+            <!-- Input -->
+            <div class="chat-input-row">
+                <lightning-input
+                    class="chat-input"
+                    placeholder="Ask about releases, steps, user stories..."
+                    value={inputValue}
+                    onchange={handleInput}
+                    onkeydown={handleKeyDown}>
+                </lightning-input>
+                <lightning-button-icon
+                    icon-name="utility:send"
+                    variant="brand"
+                    onclick={sendMessage}
+                    disabled={isLoading}
+                    alternative-text="Send">
+                </lightning-button-icon>
+            </div>
+        </div>
+    </lightning-card>
+</template>

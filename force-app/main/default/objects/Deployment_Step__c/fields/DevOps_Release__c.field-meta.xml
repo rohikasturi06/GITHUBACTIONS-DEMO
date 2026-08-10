@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>DevOps_Release__c</fullName>
+  <label>DevOps Release</label>
+  <type>Lookup</type>
+  <referenceTo>DevOps_Release__c</referenceTo>
+  <relationshipLabel>Deployment Steps</relationshipLabel>
+  <relationshipName>Deployment_Steps</relationshipName>
+  <deleteConstraint>Restrict</deleteConstraint>
+  <required>true</required>
+</CustomField>
